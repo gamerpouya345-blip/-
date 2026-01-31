@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>گردونه شانس</title>
+<style>
+body {
+  font-family: Tahoma;
+  background: #111;
+  color: #fff;
+  text-align: center;
+}
+input, button {
+  padding: 10px;
+  margin: 5px;
+  border-radius: 6px;
+  border: none;
+}
+#wheel {
+  width: 200px;
+  height: 200px;
+  border: 10px solid gold;
+  border-radius: 50%;
+  margin: 20px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<h2>🎡 گردونه شانس</h2>
+
+<div id="register">
+  <input id="username" placeholder="نام کاربری">
+  <br>
+  <button onclick="register()">ثبت نام</button>
+</div>
+
+<div id="game" class="hidden">
+  <p id="welcome"></p>
+  <div id="wheel">🎁</div>
+  <button onclick="spin()">چرخوندن گردونه</button>
+  <p id="result"></p>
+</div>
+
+<script>
+function register() {
+  let user = document.getElementById("username").value;
+  if (!user) return alert("نام کاربری وارد کن");
+  localStorage.setItem("user", user);
+  showGame();
+}
+
+function showGame() {
+  document.getElementById("register").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+  document.getElementById("welcome").innerText =
+    "خوش اومدی " + localStorage.getItem("user");
+}
+
+if (localStorage.getItem("user")) showGame();
+
+function spin() {
+  let lastSpin = localStorage.getItem("lastSpin");
+  let now = Date.now();
+
+  if (lastSpin && now - lastSpin < 86400000) {
+    let remain = Math.ceil((86400000 - (now - lastSpin)) / 3600000);
+    return alert("⏳ هنوز " + remain + " ساعت مونده");
+  }
+
+  localStorage.setItem("lastSpin", now);
+
+  let win = Math.random() < 0.3; // 30٪ شانس برد
+
+  if (win) {
+    document.getElementById("result").innerHTML =
+      "🎉 برنده شدی!<br>برای دریافت <b>کانفیگ V2Ray رایگان</b> به پی‌وی من پیام بده.";
+  } else {
+    document.getElementById("result").innerText =
+      "❌ این بار برنده نشدی، ۲۴ ساعت دیگه دوباره امتحان کن";
+  }
+}
+</script>
+
+</body>
+</html>
